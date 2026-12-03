@@ -2217,7 +2217,10 @@ var DashboardManager = {
     },
     redirectToDashboard: function(user) {
         var target = this.resolveDashboardUrl(user);
-        if (window.location.pathname.split("/").pop() !== target) {
+        var current = window.location.pathname.split("/").pop() || "index.html";
+        if (current !== target) {
+            window.location.href = target;
+        } else {
             window.location.href = target;
         }
     },
